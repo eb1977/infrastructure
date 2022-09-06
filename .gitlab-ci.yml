@@ -14,7 +14,7 @@ services:
 stages:
   - deploy
 
-# Разворачиваем релиз в Production (kubernetes)
+# Разворачиваем все Helm chart указанные в helmfile
 deploy:
   stage: deploy
   only:

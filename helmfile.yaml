@@ -15,5 +15,10 @@ releases:
 
   - name: elasticsearch
     chart: bitnami/elasticsearch
+
+  - name: kibana
+    chart: bitnami/kibana
     # values:
     #   - ./values/kanban-app.yaml
+
+    
