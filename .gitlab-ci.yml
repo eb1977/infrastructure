@@ -2,7 +2,7 @@ image: docker:20.10.16
 
 variables:
   DOCKER_TLS_CERTDIR: "/certs"
-  KUBE_CONTEXT: microarch-ru/microservices:${CI_PROJECT_NAME}
+  KUBE_CONTEXT: microarch-ru/microservices/${CI_PROJECT_NAME}:${CI_PROJECT_NAME}
 
 .kube-context:
   before_script:
