@@ -8,16 +8,16 @@ releases:
     # values:
     #   - ./values/kanban-postgres.yaml
 
-  - name: prometheus
-    chart: bitnami/kube-prometheus
-    # values:
-    #   - ./values/adminer.yaml
+  # - name: prometheus
+  #   chart: bitnami/kube-prometheus
+  #   # values:
+  #   #   - ./values/adminer.yaml
 
-  - name: elasticsearch
-    chart: bitnami/elasticsearch
+  # - name: elasticsearch
+  #   chart: bitnami/elasticsearch
 
-  - name: kibana
-    chart: bitnami/kibana
+  # - name: kibana
+  #   chart: bitnami/kibana
     # values:
     #   - ./values/kanban-app.yaml
 
