@@ -1,0 +1,32 @@
+image: docker:20.10.16
+
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+  KUBE_CONTEXT: microarch-ru/microservices/dotnet/warehouse:selectel
+
+.kube-context:
+  before_script:
+    - if [ -n "$KUBE_CONTEXT" ]; then kubectl config use-context "$KUBE_CONTEXT"; fi
+
+services:
+  - docker:20.10.16-dind
+
+stages:
+  - deploy
+
+# Разворачиваем релиз в Production (kubernetes)
+deploy:
+  stage: deploy
+  only:
+    refs:
+      - main
+  except:
+    refs:
+      - tags
+  extends: [.kube-context]
+  image:
+    name: "registry.gitlab.com/gitlab-org/cluster-integration/cluster-applications:v1.3.2"
+    entrypoint: ['']
+  script:
+    - gl-ensure-namespace default # Ensures if namespace exists, if not it creates it create
+    - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml apply --suppress-secrets
