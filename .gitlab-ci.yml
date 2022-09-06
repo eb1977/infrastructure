@@ -28,5 +28,5 @@ deploy:
     name: "registry.gitlab.com/gitlab-org/cluster-integration/cluster-applications:v1.3.2"
     entrypoint: ['']
   script:
-    - gl-ensure-namespace default # Ensures if namespace exists, if not it creates it create
+    - gl-ensure-namespace default
     - gl-helmfile --file $CI_PROJECT_DIR/helmfile.yaml apply --suppress-secrets

@@ -1,0 +1,6 @@
+ci_access:
+  # This agent is accessible from CI jobs in projects in these groups
+  projects:
+    - id: microarch-ru/microservices/dotnet/warehouse
+      # access_as:
+      #   ci_job: {}
