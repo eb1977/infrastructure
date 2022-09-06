@@ -1,1 +1,1 @@
-helm upgrade --install selectel gitlab/gitlab-agent --namespace gitlab-agent --create-namespace --set image.tag=v15.4.0 --set config.token=ycyKVxCmso8cHxnc4wwfQk4NTQ7FMjy_tXNSUysUvhhFTEasyQ --set config.kasAddress=wss://kas.gitlab.com
+helm upgrade --install selectel gitlab/gitlab-agent --namespace gitlab-agent --create-namespace --set image.tag=v15.4.0 --set config.token=zyE9yRyxr8st5AK28vj7xhQZR4mqXN2NssUw3Zb3B2PtsZLNng --set config.kasAddress=wss://kas.gitlab.com
