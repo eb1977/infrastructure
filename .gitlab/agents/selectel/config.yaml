@@ -1,4 +1,4 @@
 ci_access:
   # This agent is accessible from CI jobs in projects in these groups
   projects:
-    - id: microarch-ru/microservices
+    - id: microarch-ru/microservices/infrastructure
