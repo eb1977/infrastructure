@@ -1,8 +1,13 @@
 version: "3"
+
 networks:
   keycloak-net:
+  front-tier:
+  back-tier:
 volumes:
   keycloak-db:
+  prometheus_data: {}
+  grafana_data: {}
 services:
   krakend:
     # The :watch image restarts the service automatically when the configuration files change.
@@ -23,14 +28,104 @@ services:
     container_name: krakend-designer
     ports:
       - "8401:80"    
-  grafana:
-    image: grafana/grafana:9.1.2
-    ports:
-      - "4000:3000"
+  
+  prometheus:
+    image: prom/prometheus:v2.36.2
     volumes:
-      - "./config/grafana/datasources/all.yml:/etc/grafana/provisioning/datasources/all.yml"
-      - "./config/grafana/dashboards/all.yml:/etc/grafana/provisioning/dashboards/all.yml"
-      - "./config/grafana/krakend:/var/lib/grafana/dashboards/krakend"
+      - ./prometheus/:/etc/prometheus/
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    ports:
+      - 9090:9090
+    links:
+      - cadvisor:cadvisor
+      - alertmanager:alertmanager
+#      - pushgateway:pushgateway
+    depends_on:
+      - cadvisor
+#      - pushgateway
+    networks:
+      - back-tier
+    restart: always
+
+  # node-exporter:
+  #   image: quay.io/prometheus/node-exporter:latest
+  #   volumes:
+  #     - /proc:/host/proc:ro
+  #     - /sys:/host/sys:ro
+  #     - /:/rootfs:ro
+  #     - /:/host:ro,rslave
+  #   command: 
+  #     - '--path.rootfs=/host'
+  #     - '--path.procfs=/host/proc' 
+  #     - '--path.sysfs=/host/sys'
+  #     - --collector.filesystem.ignored-mount-points
+  #     - "^/(sys|proc|dev|host|etc|rootfs/var/lib/docker/containers|rootfs/var/lib/docker/overlay2|rootfs/run/docker/netns|rootfs/var/lib/docker/aufs)($$|/)"
+  #   ports:
+  #     - 9100:9100
+  #   networks:
+  #     - back-tier
+  #   restart: always
+  #   deploy:
+  #     mode: global
+
+  alertmanager:
+    image: prom/alertmanager
+    ports:
+      - 9093:9093
+    volumes:
+      - ./alertmanager/:/etc/alertmanager/
+    networks:
+      - back-tier
+    restart: always
+    command:
+      - '--config.file=/etc/alertmanager/config.yml'
+      - '--storage.path=/alertmanager'
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    ports:
+      - 8084:8080
+    networks:
+      - back-tier
+    restart: always
+    deploy:
+      mode: global
+
+  grafana:
+    image: grafana/grafana
+    user: "472"
+    depends_on:
+      - prometheus
+    ports:
+      - 3000:3000
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/:/etc/grafana/provisioning/
+    env_file:
+      - ./grafana/config.monitoring
+    networks:
+      - back-tier
+      - front-tier
+    restart: always
+
+  # grafana:
+  #   image: grafana/grafana:9.1.2
+  #   ports:
+  #     - "4000:3000"
+  #   volumes:
+  #     - "./config/grafana/datasources/all.yml:/etc/grafana/provisioning/datasources/all.yml"
+  #     - "./config/grafana/dashboards/all.yml:/etc/grafana/provisioning/dashboards/all.yml"
+  #     - "./config/grafana/krakend:/var/lib/grafana/dashboards/krakend"
   influxdb:
     image: influxdb:1.8.10
     environment:
@@ -41,35 +136,38 @@ services:
       - "INFLUXDB_ADMIN_PASSWORD=supersecretpassword"
     ports:
       - "8086:8086"
+  
   jaeger:
     image: jaegertracing/all-in-one:1
     ports:
       - "16686:16686"
       - "14268:14268"
-  elasticsearch:
-    image: elasticsearch:8.4.1
-    environment:
-      - "discovery.type=single-node"
-      - "xpack.security.enabled=false"
-      - "xpack.security.transport.ssl.enabled=false"
-      - "xpack.security.http.ssl.enabled=false"
-    ports:
-      - "19200:9200"
-      - "9300:9300"
-  kibana:
-    image: kibana:8.4.1
-    ports:
-      - "5601:5601"
-  logstash:
-    image: logstash:8.4.1
-    ports:
-      - "12201:12201/udp"
-      - "5044:5044"
-    environment:
-      - "xpack.monitoring.elasticsearch.url=http://elasticsearch:9200"
-    volumes:
-      - ./config/logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
-    command: ["-f", "/usr/share/logstash/pipeline/logstash.conf"]
+  
+  # elasticsearch:
+  #   image: elasticsearch:8.4.1
+  #   environment:
+  #     - "discovery.type=single-node"
+  #     - "xpack.security.enabled=false"
+  #     - "xpack.security.transport.ssl.enabled=false"
+  #     - "xpack.security.http.ssl.enabled=false"
+  #   ports:
+  #     - "19200:9200"
+  #     - "9300:9300"
+  # kibana:
+  #   image: kibana:8.4.1
+  #   ports:
+  #     - "5601:5601"
+  # logstash:
+  #   image: logstash:8.4.1
+  #   ports:
+  #     - "12201:12201/udp"
+  #     - "5044:5044"
+  #   environment:
+  #     - "xpack.monitoring.elasticsearch.url=http://elasticsearch:9200"
+  #   volumes:
+  #     - ./config/logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+  #   command: ["-f", "/usr/share/logstash/pipeline/logstash.conf"]
+  
   rabbitmq:
     image: rabbitmq:3-management
     ports:
@@ -84,7 +182,7 @@ services:
     build:
       context: images/spa-auth-web
     ports:
-      - "3000:3000"
+      - "3001:3000"
   jwt_revoke:
     build:
       context: images/jwt-revoker
@@ -94,36 +192,35 @@ services:
       - krakend
     restart: always
   
-  keycloak-db:
-    image: postgres:latest
-    container_name: keycloak-db
-    user: root
-    volumes:
-      - keycloak-db:/var/lib/postgresql/data
-    networks:
-      - keycloak-net
-    ports:
-      - "25432:5432"
-    environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: password
-
-  keycloak:
-    image: jboss/keycloak:latest
-    container_name: keycloak
-    depends_on:
-      - keycloak-db
-    networks:
-      - keycloak-net
-    ports:
-      - "8403:8080"
-    environment:
-      DB_VENDOR: POSTGRES
-      DB_ADDR: keycloak-db
-      DB_PORT: 5432
-      DB_DATABASE: keycloak
-      DB_USER: keycloak
-      DB_PASSWORD: password
-      KEYCLOAK_USER: admin
-      KEYCLOAK_PASSWORD: admin  
+  # keycloak-db:
+  #   image: postgres:latest
+  #   container_name: keycloak-db
+  #   user: root
+  #   volumes:
+  #     - keycloak-db:/var/lib/postgresql/data
+  #   networks:
+  #     - keycloak-net
+  #   ports:
+  #     - "25432:5432"
+  #   environment:
+  #     POSTGRES_DB: keycloak
+  #     POSTGRES_USER: keycloak
+  #     POSTGRES_PASSWORD: password
+  # keycloak:
+  #   image: jboss/keycloak:latest
+  #   container_name: keycloak
+  #   depends_on:
+  #     - keycloak-db
+  #   networks:
+  #     - keycloak-net
+  #   ports:
+  #     - "8403:8080"
+  #   environment:
+  #     DB_VENDOR: POSTGRES
+  #     DB_ADDR: keycloak-db
+  #     DB_PORT: 5432
+  #     DB_DATABASE: keycloak
+  #     DB_USER: keycloak
+  #     DB_PASSWORD: password
+  #     KEYCLOAK_USER: admin
+  #     KEYCLOAK_PASSWORD: admin  
