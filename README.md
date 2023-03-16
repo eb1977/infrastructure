@@ -1,4 +1,4 @@
-KrakenD Playground
+Infratructure Playground
 ====
 ![KrakenD Docker compose](assets/composer-env.png)
 
