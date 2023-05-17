@@ -1,14 +1,26 @@
 version: "3"
 
-networks:
-  keycloak-net:
-  front-tier:
-  back-tier:
-volumes:
-  keycloak-db:
-  prometheus_data: {}
-  grafana_data: {}
+# networks:
+#   keycloak-net:
+#   front-tier:
+#   back-tier:
+# volumes:
+#   keycloak-db:
+#   prometheus_data: {}
+#   grafana_data: {}
 services:
+  basket:
+    build: ../dotnet/basket
+    environment:
+      "ASPNETCORE_ENVIRONMENT": "Development"
+      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
+      "RABBIT_MQ_HOST": "rabbitmq"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+      - rabbitmq
+
   krakend:
     # The :watch image restarts the service automatically when the configuration files change.
     # Do not use this image in production, it's meant to speed up your testing and development.
@@ -22,35 +34,51 @@ services:
     command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
     depends_on:
       - fake_api
-      - jaeger
-  krakend-designer:
-    image: devopsfaith/krakendesigner:latest
-    container_name: krakend-designer
-    ports:
-      - "8401:80"    
+      - basket
   
-  prometheus:
-    image: prom/prometheus:v2.36.2
-    volumes:
-      - ./prometheus/:/etc/prometheus/
-      - prometheus_data:/prometheus
-    command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
-      - '--web.console.templates=/usr/share/prometheus/consoles'
+  rabbitmq:
+    image: rabbitmq:3-management
     ports:
-      - 9090:9090
-    links:
-      - cadvisor:cadvisor
-      - alertmanager:alertmanager
-#      - pushgateway:pushgateway
-    depends_on:
-      - cadvisor
-#      - pushgateway
-    networks:
-      - back-tier
-    restart: always
+      - "15672:15672"
+      - "5672:5672"
+  
+  fake_api:
+    image: jaxgeller/lwan
+    volumes:
+      - ./data:/lwan/wwwroot
+    ports:
+      - "8000:8080"
+    # depends_on:
+      # - fake_api
+      # - jaeger
+  # krakend-designer:
+  #   image: devopsfaith/krakendesigner:latest
+  #   container_name: krakend-designer
+  #   ports:
+  #     - "8401:80"    
+  
+#   prometheus:
+#     image: prom/prometheus:v2.36.2
+#     volumes:
+#       - ./prometheus/:/etc/prometheus/
+#       - prometheus_data:/prometheus
+#     command:
+#       - '--config.file=/etc/prometheus/prometheus.yml'
+#       - '--storage.tsdb.path=/prometheus'
+#       - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+#       - '--web.console.templates=/usr/share/prometheus/consoles'
+#     ports:
+#       - 9090:9090
+#     links:
+#       - cadvisor:cadvisor
+#       - alertmanager:alertmanager
+# #      - pushgateway:pushgateway
+#     depends_on:
+#       - cadvisor
+# #      - pushgateway
+#     networks:
+#       - back-tier
+#     restart: always
 
   # node-exporter:
   #   image: quay.io/prometheus/node-exporter:latest
@@ -73,50 +101,50 @@ services:
   #   deploy:
   #     mode: global
 
-  alertmanager:
-    image: prom/alertmanager
-    ports:
-      - 9093:9093
-    volumes:
-      - ./alertmanager/:/etc/alertmanager/
-    networks:
-      - back-tier
-    restart: always
-    command:
-      - '--config.file=/etc/alertmanager/config.yml'
-      - '--storage.path=/alertmanager'
+  # alertmanager:
+  #   image: prom/alertmanager
+  #   ports:
+  #     - 9093:9093
+  #   volumes:
+  #     - ./alertmanager/:/etc/alertmanager/
+  #   networks:
+  #     - back-tier
+  #   restart: always
+  #   command:
+  #     - '--config.file=/etc/alertmanager/config.yml'
+  #     - '--storage.path=/alertmanager'
 
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor
-    volumes:
-      - /:/rootfs:ro
-      - /var/run:/var/run:rw
-      - /sys:/sys:ro
-      - /var/lib/docker/:/var/lib/docker:ro
-    ports:
-      - 8084:8080
-    networks:
-      - back-tier
-    restart: always
-    deploy:
-      mode: global
+  # cadvisor:
+  #   image: gcr.io/cadvisor/cadvisor
+  #   volumes:
+  #     - /:/rootfs:ro
+  #     - /var/run:/var/run:rw
+  #     - /sys:/sys:ro
+  #     - /var/lib/docker/:/var/lib/docker:ro
+  #   ports:
+  #     - 8084:8080
+  #   networks:
+  #     - back-tier
+  #   restart: always
+  #   deploy:
+  #     mode: global
 
-  grafana:
-    image: grafana/grafana
-    user: "472"
-    depends_on:
-      - prometheus
-    ports:
-      - 3000:3000
-    volumes:
-      - grafana_data:/var/lib/grafana
-      - ./grafana/provisioning/:/etc/grafana/provisioning/
-    env_file:
-      - ./grafana/config.monitoring
-    networks:
-      - back-tier
-      - front-tier
-    restart: always
+  # grafana:
+  #   image: grafana/grafana
+  #   user: "472"
+  #   depends_on:
+  #     - prometheus
+  #   ports:
+  #     - 3000:3000
+  #   volumes:
+  #     - grafana_data:/var/lib/grafana
+  #     - ./grafana/provisioning/:/etc/grafana/provisioning/
+  #   env_file:
+  #     - ./grafana/config.monitoring
+  #   networks:
+  #     - back-tier
+  #     - front-tier
+  #   restart: always
 
   # grafana:
   #   image: grafana/grafana:9.1.2
@@ -126,22 +154,22 @@ services:
   #     - "./config/grafana/datasources/all.yml:/etc/grafana/provisioning/datasources/all.yml"
   #     - "./config/grafana/dashboards/all.yml:/etc/grafana/provisioning/dashboards/all.yml"
   #     - "./config/grafana/krakend:/var/lib/grafana/dashboards/krakend"
-  influxdb:
-    image: influxdb:1.8.10
-    environment:
-      - "INFLUXDB_DB=krakend"
-      - "INFLUXDB_USER=krakend-dev"
-      - "INFLUXDB_USER_PASSWORD=pas5w0rd"
-      - "INFLUXDB_ADMIN_USER=admin"
-      - "INFLUXDB_ADMIN_PASSWORD=supersecretpassword"
-    ports:
-      - "8086:8086"
+  # influxdb:
+  #   image: influxdb:1.8.10
+  #   environment:
+  #     - "INFLUXDB_DB=krakend"
+  #     - "INFLUXDB_USER=krakend-dev"
+  #     - "INFLUXDB_USER_PASSWORD=pas5w0rd"
+  #     - "INFLUXDB_ADMIN_USER=admin"
+  #     - "INFLUXDB_ADMIN_PASSWORD=supersecretpassword"
+  #   ports:
+  #     - "8086:8086"
   
-  jaeger:
-    image: jaegertracing/all-in-one:1
-    ports:
-      - "16686:16686"
-      - "14268:14268"
+  # jaeger:
+  #   image: jaegertracing/all-in-one:1
+  #   ports:
+  #     - "16686:16686"
+  #     - "14268:14268"
   
   # elasticsearch:
   #   image: elasticsearch:8.4.1
@@ -168,29 +196,44 @@ services:
   #     - ./config/logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf
   #   command: ["-f", "/usr/share/logstash/pipeline/logstash.conf"]
   
-  rabbitmq:
-    image: rabbitmq:3-management
+
+  
+  # web:
+  #   build:
+  #     context: images/spa-auth-web
+  #   ports:
+  #     - "3001:3000"
+  
+  # jwt_revoke:
+  #   build:
+  #     context: images/jwt-revoker
+  #   ports:
+  #     - "9000:8080"
+  #   depends_on:
+  #     - krakend
+  #   restart: always
+  
+  postgres:
+    image: postgres:13.3
+    environment:
+      POSTGRES_MULTIPLE_DATABASES: basket, delivery
+      POSTGRES_USER: "username"
+      POSTGRES_PASSWORD: "secret"
     ports:
-      - "15672:15672"
-  fake_api:
-    image: jaxgeller/lwan
-    volumes:
-      - ./data:/lwan/wwwroot
-    ports:
-      - "8000:8080"
-  web:
-    build:
-      context: images/spa-auth-web
-    ports:
-      - "3001:3000"
-  jwt_revoke:
-    build:
-      context: images/jwt-revoker
-    ports:
-      - "9000:8080"
-    depends_on:
-      - krakend
-    restart: always
+      - "5432:5432"
+  #  volumes:
+  #    - db:/var/lib/postgresql/data
+  # delivery-db:
+  #   image: postgres:13.3
+  #   environment:
+  #     POSTGRES_DB: "delivery"
+  #     POSTGRES_USER: "username"
+  #     POSTGRES_PASSWORD: "secret"
+  #   ports:
+  #     - "5432:5432"
+#    volumes:
+#      - db:/var/lib/postgresql/data  
+
   
   # keycloak-db:
   #   image: postgres:latest
