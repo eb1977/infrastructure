@@ -21,10 +21,68 @@
       ]
     },
     {
+      "endpoint": "/api/v1/baskets/{buyer}/address/add",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/api/v1/baskets/{buyer}/address/add",
+          "method": "POST",
+          "host": [
+            "http://basket:8081"
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "/api/v1/baskets/{buyer}/delivery-period/add",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/api/v1/baskets/{buyer}/delivery-period/add",
+          "method": "POST",
+          "host": [
+            "http://basket:8081"
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "/api/v1/baskets/{buyer}/bank-card/add",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/api/v1/baskets/{buyer}/bank-card/add",
+          "method": "POST",
+          "host": [
+            "http://basket:8081"
+          ]
+        }
+      ]
+    },
+    {
+      "endpoint": "/api/v1/baskets/{buyer}/checkout",
+      "method": "POST",
+      "output_encoding": "no-op",
+      "backend": [
+        {
+          "url_pattern": "/api/v1/baskets/{buyer}/checkout",
+          "method": "POST",
+          "host": [
+            "http://basket:8081"
+          ]
+        }
+      ]
+    },
+    {
       "endpoint": "/api/v1/baskets/{buyer}/items",
+      "method": "GET",
       "backend": [
         {
           "url_pattern": "/api/v1/baskets/{buyer}/items",
+          "method": "GET",
           "host": [
             "http://basket:8081"
           ]
