@@ -42,19 +42,6 @@ services:
       - "15672:15672"
       - "5672:5672"
   
-  # fake_api:
-  #   image: jaxgeller/lwan
-  #   volumes:
-  #     - ./data:/lwan/wwwroot
-  #   ports:
-  #     - "8000:8080"
-      
-  # krakend-designer:
-  #   image: devopsfaith/krakendesigner:latest
-  #   container_name: krakend-designer
-  #   ports:
-  #     - "8401:80"    
-  
 #   prometheus:
 #     image: prom/prometheus:v2.36.2
 #     volumes:
