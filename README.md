@@ -1,21 +1,25 @@
-Infratructure Playground
+Общая схема
 ====
 ![KrakenD Docker compose](assets/composer-env.png)
 
-## Services
-The docker-compose.yml includes the following services:
+## Сервисы
+docker-compose.yml включает следующие системы:
 
-### The API Gateway!
-On port `8080`, you have an instance of KrakenD Enterprise Edition with several endpoints. Its configuration is available at `config/krakend/krakend.json`, including descriptive `@comments` for each endpoint.
+### Shop Web App
 
-Visit [http://localhost:8080/demo/](http://localhost:8080/demo/) where you'll find a [static website served by KrakenD](https://www.krakend.io/docs/enterprise/endpoints/serve-static-content/) itself.
+По адресу [http://localhost:8080/demo/](http://localhost:8080/demo/) находиться  [Web сайт интернет магазина](https://www.krakend.io/docs/enterprise/endpoints/serve-static-content/).
 
-### Fake API backend (Upstream)
-On port `8000`, you have a simple fake API that provides raw data to the gateway. You can add or remove data by adding XML, JSON, or RSS files in the `data` folder.
+### KrakenD API Gateway
 
-It runs in [http://localhost:8000](http://localhost:8000)
+На порту `8080` у опубликован экземпляр KrakenD API Gateway с несколькими конечными точками. Конфигурация доступна по адресу `config/kraken/kraken.json`, включая комментарии `@comments` для каждой конечной точки.
 
-### Metrics, logs & tracing
+### Microservices
+Basket microservice: [http://localhost:8000](http://localhost:8000)
+Discount microservice: [http://localhost:8000](http://localhost:8000)
+Delivery microservice: [http://localhost:8000](http://localhost:8000)
+Auth microservice: [http://localhost:8000](http://localhost:8000)
+
+<!-- ### Metrics, logs & tracing
 KrakenD can export telemetry to several services; this demonstration has a few examples. After starting the service and calling some endpoints, you will see the activity in Jaeger, Grafana, and Kibana.
 
 | Metrics | Logging | Tracing |
@@ -118,4 +122,4 @@ The following endpoints are worth noticing:
 | An aggregated requests with a failing backend | [`/fail`](http://localhost:8080/fail)                           | An example on how the `X-KrakenD-complete` header works when a backend fails on an aggregated response                                                                           |
 | JWT based Authentication                      | [`/private/auth0`](http://localhost:8080/private/auth0)         | Protects and endpoint validating JWT tokens issued by Auth0                                                                                                                      |
 
-You will find more examples with comments in `config/krakend/krakend.json`
+You will find more examples with comments in `config/krakend/krakend.json` -->
