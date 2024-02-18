@@ -14,8 +14,10 @@
 
 **Поднять только инфраструктуру**
 `docker-compose down --remove-orphans` - уничтожить
+
 `docker-compose up` - создать
 
 **Поднять инфраструктуру + сервисы**
 `docker-compose down --remove-orphans` - уничтожить
+
 `docker-compose up rabbitmq postgres` - создать
