@@ -1,45 +1,6 @@
 version: "3"
 
-volumes:
-  keycloak-db: 
-
 services:
-  basket:
-    build: ../dotnet/basket
-    environment:
-      "ASPNETCORE_ENVIRONMENT": "Development"
-      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-      "RABBIT_MQ_HOST": "rabbitmq"
-    ports:
-      - "8081:8081"
-    depends_on:
-      - postgres
-      - rabbitmq
-
-  discount:
-    build: ../dotnet/discount
-    environment:
-      "ASPNETCORE_ENVIRONMENT": "Development"
-      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=discount;"
-      "RABBIT_MQ_HOST": "rabbitmq"
-    ports:
-      - "8081:8081"
-    depends_on:
-      - postgres
-      - rabbitmq
-
-  delivery:
-    build: ../dotnet/delivery
-    environment:
-      "ASPNETCORE_ENVIRONMENT": "Development"
-      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=delivery;"
-      "RABBIT_MQ_HOST": "rabbitmq"
-    ports:
-      - "8081:8081"
-    depends_on:
-      - postgres
-      - rabbitmq
-  
   rabbitmq:
     image: rabbitmq:3-management
     ports:
@@ -49,55 +10,76 @@ services:
   postgres:
     image: postgres:13.3
     environment:
-      POSTGRES_MULTIPLE_DATABASES: basket, discount, delivery
+      POSTGRES_MULTIPLE_DATABASES: basket, discount, delivery, keycloak
       POSTGRES_USER: "username"
       POSTGRES_PASSWORD: "secret"
     ports:
       - "5432:5432" 
 
-  krakend:
-    # The :watch image restarts the service automatically when the configuration files change.
-    # Do not use this image in production, it's meant to speed up your testing and development.
-    image: devopsfaith/krakend:watch
-    volumes:
-      - ./config/krakend:/etc/krakend
-    ports:
-      - "1234:1234"
-      - "8080:8080"
-      - "8090:8090"
-    command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
-    depends_on:
-      - basket
-      - discount
-      - delivery
-      - keycloak  
-  
-  keycloak:
-    image: jboss/keycloak:latest
-    container_name: keycloak
-    depends_on:
-      - keycloak-db
-    ports:
-      - "8403:8080"
-    environment:
-      DB_VENDOR: POSTGRES
-      DB_ADDR: keycloak-db
-      DB_PORT: 5432
-      DB_DATABASE: keycloak
-      DB_USER: keycloak
-      DB_PASSWORD: password
-      KEYCLOAK_USER: admin
-      KEYCLOAK_PASSWORD: admin 
+#   basket:
+#     build: ../dotnet/basket
+#     environment:
+#       "ASPNETCORE_ENVIRONMENT": "Development"
+#       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
+#       "RABBIT_MQ_HOST": "rabbitmq"
+#     ports:
+#       - "8081:8081"
+#     depends_on:
+#       - postgres
+#       - rabbitmq
 
-  keycloak-db:
-    image: postgres:latest
-    container_name: keycloak-db
-    user: root
-    volumes:
-      - keycloak-db:/var/lib/postgresql/data
-    ports:
-      - "25432:5432"
-    environment:
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: password 
+  # discount:
+  #   build: ../dotnet/discount
+  #   environment:
+  #     "ASPNETCORE_ENVIRONMENT": "Development"
+  #     "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=discount;"
+  #     "RABBIT_MQ_HOST": "rabbitmq"
+  #   ports:
+  #     - "8081:8081"
+  #   depends_on:
+  #     - postgres
+  #     - rabbitmq
+
+  # delivery:
+  #   build: ../dotnet/delivery
+  #   environment:
+  #     "ASPNETCORE_ENVIRONMENT": "Development"
+  #     "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=delivery;"
+  #     "RABBIT_MQ_HOST": "rabbitmq"
+  #   ports:
+  #     - "8081:8081"
+  #   depends_on:
+  #     - postgres
+  #     - rabbitmq
+
+  # krakend:
+  #   image: devopsfaith/krakend:watch
+  #   volumes:
+  #     - ./config/krakend:/etc/krakend
+  #   ports:
+  #     - "1234:1234"
+  #     - "8080:8080"
+  #     - "8090:8090"
+  #   command: ["run", "-d", "-c", "/etc/krakend/krakend.json"]
+  #   depends_on:
+  #     - basket
+  #     - discount
+  #     - delivery
+  #     - keycloak  
+  
+  # keycloak:
+  #   image: jboss/keycloak:latest
+  #   container_name: keycloak
+  #   depends_on:
+  #     - postgres
+  #   ports:
+  #     - "8403:8080"
+  #   environment:
+  #     DB_VENDOR: POSTGRES
+  #     DB_ADDR: keycloak-db
+  #     DB_PORT: 5432
+  #     DB_DATABASE: keycloak
+  #     DB_USER: keycloak
+  #     DB_PASSWORD: password
+  #     KEYCLOAK_USER: admin
+  #     KEYCLOAK_PASSWORD: admin
