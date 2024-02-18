@@ -16,10 +16,10 @@
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up` - создать
+`docker-compose up rabbitmq postgres` - создать
 
 **Поднять инфраструктуру + сервисы**
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up rabbitmq postgres` - создать
+`docker-compose up` - создать
