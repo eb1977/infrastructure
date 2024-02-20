@@ -22,7 +22,7 @@ services:
       - "5432:5432" 
 
   basket:
-    build: ../dotnet/basket
+    build: ../basket
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -35,7 +35,7 @@ services:
       - rabbitmq
 
   delivery:
-    build: ../dotnet/delivery
+    build: ../delivery
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -48,7 +48,7 @@ services:
       - rabbitmq
 
   discount:
-    build: ../dotnet/discount
+    build: ../discount
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -56,7 +56,7 @@ services:
       - "8083:8083"
 
   geo:
-    build: ../dotnet/geo
+    build: ../geo
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -64,7 +64,7 @@ services:
       - "8084:8084"
 
   notification:
-    build: ../dotnet/notification
+    build: ../notification
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
