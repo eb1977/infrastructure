@@ -54,3 +54,22 @@ services:
       "ASPNETCORE_ENVIRONMENT": "Development"
     ports:
       - "8083:8083"
+
+  geo:
+    build: ../dotnet/geo
+    restart: on-failure
+    environment:
+      "ASPNETCORE_ENVIRONMENT": "Development"
+    ports:
+      - "8084:8084"
+
+  notification:
+    build: ../dotnet/notification
+    restart: on-failure
+    environment:
+      "ASPNETCORE_ENVIRONMENT": "Development"
+      "RABBIT_MQ_HOST": "rabbitmq"
+    ports:
+      - "8085:8085"
+    depends_on:
+      - rabbitmq
