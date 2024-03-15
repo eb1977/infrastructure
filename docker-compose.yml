@@ -28,11 +28,13 @@ services:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
       "RABBIT_MQ_HOST": "rabbitmq"
+      "DISCOUNT_SERVICE_GRPC_HOST": "discount"
     ports:
       - "8081:8081"
     depends_on:
       - postgres
       - rabbitmq
+      - discount
 
   delivery:
     build: ../delivery
