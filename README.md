@@ -6,7 +6,13 @@
 
 `docker-compose up rabbitmq postgres` - создать
 
-#### Поднять инфраструктуру + сервисы
+#### Поднять инфраструктуру + вспомогательные сервисы
+
+`docker-compose down --remove-orphans` - уничтожить
+
+`docker-compose up postgres rabbitmq geo discount notification basket` - создать
+
+#### Поднять инфраструктуру + все сервисы
 
 `docker-compose down --remove-orphans` - уничтожить
 
