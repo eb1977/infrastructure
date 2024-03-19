@@ -10,7 +10,7 @@ services:
       test: [ "CMD", "nc", "-z", "localhost", "5672" ]
       interval: 5s
       timeout: 15s
-      retries: 3
+      retries: 5
   
   postgres:
     image: postgres:13.3
