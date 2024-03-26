@@ -10,7 +10,7 @@
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up postgres rabbitmq geo discount notification basket` - создать
+`docker-compose up postgres rabbitmq geo discount notification basket backoffice` - создать
 
 #### Поднять инфраструктуру + все сервисы
 
