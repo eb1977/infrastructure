@@ -61,13 +61,13 @@ services:
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-      "RABBIT_MQ_HOST": "rabbitmq"
+      "MESSAGE_BROKER_HOST": "kafka"
       "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
     ports:
       - "8081:8081"
     depends_on:
       - postgres
-      - rabbitmq
+      - kafka
       - discount
 
   delivery:
@@ -76,13 +76,13 @@ services:
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=delivery;"
-      "RABBIT_MQ_HOST": "rabbitmq"
+      "MESSAGE_BROKER_HOST": "kafka"
       "GEO_SERVICE_GRPC_HOST": "http://geo:5004"
     ports:
       - "8082:8082"
     depends_on:
       - postgres
-      - rabbitmq
+      - kafka
 
   discount:
     build: ../microservices/generic/discount
@@ -107,11 +107,11 @@ services:
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
-      "RABBIT_MQ_HOST": "rabbitmq"
+      "MESSAGE_BROKER_HOST": "kafka"
     ports:
       - "8085:8085"
     depends_on:
-      - rabbitmq
+      - kafka
 
   backoffice:
     build: ../front-end/backoffice
