@@ -56,7 +56,7 @@ services:
       - "5432:5432" 
 
   basket:
-    build: ../microservices/basket
+    build: ./microservices/basket
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -71,7 +71,7 @@ services:
       - discount
 
   delivery:
-    build: ../microservices/delivery
+    build: ./microservices/delivery
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -85,7 +85,7 @@ services:
       - kafka
 
   discount:
-    build: ../microservices/generic/discount
+    build: ./microservices/generic/discount
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -94,7 +94,7 @@ services:
       - "8083:8083"
 
   geo:
-    build: ../microservices/generic/geo
+    build: ./microservices/generic/geo
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -103,7 +103,7 @@ services:
       - "8084:8084"
 
   notification:
-    build: ../microservices/generic/notification
+    build: ./microservices/generic/notification
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -114,7 +114,7 @@ services:
       - kafka
 
   backoffice:
-    build: ../front-end/backoffice
+    build: ./front-end/backoffice
     restart: on-failure
     ports:
       - "8086:80"
