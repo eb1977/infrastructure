@@ -4,7 +4,7 @@
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up rabbitmq postgres` - создать
+`docker-compose up kafka kowl postgres` - создать
 
 #### Поднять инфраструктуру + вспомогательные сервисы
 
