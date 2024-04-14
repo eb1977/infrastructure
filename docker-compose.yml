@@ -53,37 +53,7 @@ services:
       POSTGRES_USER: "username"
       POSTGRES_PASSWORD: "secret"
     ports:
-      - "5432:5432" 
-
-  # basket:
-  #   build: ./microservices/basket
-  #   restart: on-failure
-  #   environment:
-  #     "ASPNETCORE_ENVIRONMENT": "Development"
-  #     "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-  #     "MESSAGE_BROKER_HOST": "kafka"
-  #     "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
-  #   ports:
-  #     - "8081:8081"
-  #   depends_on:
-  #     - postgres
-  #     - kafka
-  #     - discount
-
-  basket:
-    build: ../templates/basket-template
-    restart: on-failure
-    environment:
-      "ASPNETCORE_ENVIRONMENT": "Development"
-      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-      "MESSAGE_BROKER_HOST": "kafka"
-      "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
-    ports:
-      - "8081:8081"
-    depends_on:
-      - postgres
-      - kafka
-      - discount    
+      - "5432:5432"
 
   delivery:
     build: ../microservices/delivery
@@ -98,9 +68,25 @@ services:
     depends_on:
       - postgres
       - kafka
+      - geo    
+
+  basket:
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/basket:latest
+    restart: on-failure
+    environment:
+      "ASPNETCORE_ENVIRONMENT": "Development"
+      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
+      "MESSAGE_BROKER_HOST": "kafka"
+      "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+      - kafka
+      - discount  
 
   discount:
-    image: https://gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/geo/container_registry/discount:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/discount:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -109,7 +95,7 @@ services:
       - "8083:8083"
 
   geo:
-    image: https://gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/geo/container_registry/geo:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/geo:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -118,7 +104,7 @@ services:
       - "8084:8084"
 
   notification:
-    image: https://gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/geo/container_registry/notification:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/notification:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -129,7 +115,7 @@ services:
       - kafka
 
   backoffice:
-    build: ./front-end/backoffice
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/backoffice:latest
     restart: on-failure
     ports:
       - "8086:80"
