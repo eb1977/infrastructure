@@ -121,5 +121,3 @@ services:
       - "8086:80"
     depends_on:
       - delivery
-
-      
