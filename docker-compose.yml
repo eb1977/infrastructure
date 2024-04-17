@@ -71,7 +71,7 @@ services:
       - geo    
 
   basket:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/basket:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/net/basket:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -86,7 +86,7 @@ services:
       - discount  
 
   discount:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/discount:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/discount:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -95,7 +95,7 @@ services:
       - "8083:8083"
 
   geo:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/geo:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/geo:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
@@ -104,7 +104,7 @@ services:
       - "8084:8084"
 
   notification:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/notification:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/notification:latest
     restart: on-failure
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
