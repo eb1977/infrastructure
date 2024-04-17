@@ -115,7 +115,7 @@ services:
       - kafka
 
   backoffice:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice/backoffice:latest
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice:latest
     restart: on-failure
     ports:
       - "8086:80"
