@@ -62,7 +62,7 @@ services:
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=delivery;"
-      "MESSAGE_BROKER_HOST": "kafka"
+      "MESSAGE_BROKER_HOST": "kafka:29092"
       "GEO_SERVICE_GRPC_HOST": "http://geo:5004"
     ports:
       - "8082:8082"
@@ -77,7 +77,7 @@ services:
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-      "MESSAGE_BROKER_HOST": "kafka"
+      "MESSAGE_BROKER_HOST": "kafka:29092"
       "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
     ports:
       - "8081:8081"
