@@ -40,6 +40,15 @@ docker-compose up postgres kafka kowl geo discount notification basket backoffic
 docker-compose down --remove-orphans
 ```
 
+#### Полная очистка всех Docker Container/Image/Volume
+
+Используется в крайнем случае, если Docker закешировал слои. Иногда так бывает, что был сделан фикс, вы запускаете проект, но ошибка не уходит. Возможно это связано с кешированием слоев, поэтому вам нужно сделать полную очистку.
+```
+docker rm -vf $(docker ps -aq)
+docker volume rm $(docker volume ls -q)
+docker rmi -f $(docker images -aq)
+```
+
 # Управление
 
 #### Kafka 
