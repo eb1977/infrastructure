@@ -17,10 +17,12 @@ Kafka Admin Panel (kowl) - http://localhost:8087
 
 #### Postgres
 
-> Server: localhost
-> Port: 5432
-> Username: username
-> Password: secret
+```
+Server: localhost
+Port: 5432
+Username: username
+Password: secret
+```
 
 Используйте PgAdmin или аналоги:
 ![Postgres](/assets/images/postgres.png)
