@@ -32,7 +32,6 @@ docker-compose down --remove-orphans
 
 Cоздать:
 ```
-<!-- docker-compose up postgres kafka kowl geo discount notification backoffice -->
 docker-compose up postgres kafka kowl geo discount notification backoffice basket
 ```
 
