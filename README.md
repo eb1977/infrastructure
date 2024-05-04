@@ -7,11 +7,11 @@
 
 - PostgreSQL
 - Kafka
-- Kowl
-- Geo
-- Discount
-- Notification
-- Basket
+- [Kowl](http://localhost:8087)
+- [Geo](http://localhost:8084)
+- [Discount](http://localhost:8083)
+- [Notification](http://localhost:8085)
+- [Basket](http://localhost:8081)
 - [Backoffice](http://localhost:8086)
 
 # Команды
