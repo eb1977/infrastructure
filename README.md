@@ -4,26 +4,17 @@
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up kafka kowl postgres` - создать
+`docker-compose up postgres kafka kowl` - создать
 
-#### Поднять инфраструктуру + вспомогательные сервисы
-
-`docker-compose down --remove-orphans` - уничтожить
-
-`docker-compose up postgres kafka geo discount notification basket backoffice` - создать
-
-#### Поднять инфраструктуру + все сервисы
+#### Поднять инфраструктуру и все сервисы кроме Delivery
 
 `docker-compose down --remove-orphans` - уничтожить
 
-`docker-compose up` - создать
+`docker-compose up postgres kafka kowl geo discount notification basket backoffice` - создать
 
 # Управление
-#### RabbitMQ
-Admin Panel - http://localhost:15672/#/
+Kafka Admin Panel (kowl) - http://localhost:8087
 
 #### Postgres
-Используйте PgAdmin:
-
+Используйте PgAdmin или аналоги:
 ![Postgres](/assets/images/postgres.png)
-
