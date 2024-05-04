@@ -24,5 +24,5 @@ Username: username
 Password: secret
 ```
 
-Используйте PgAdmin или аналоги:
+Для подключения используйте [PgAdmin] (https://www.pgadmin.org/) или аналоги:
 ![Postgres](/assets/images/postgres.png)
