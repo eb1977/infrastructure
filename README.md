@@ -12,7 +12,7 @@
 - Discount
 - Notification
 - Basket
-- Backoffice
+- [Backoffice](http://localhost:8086)
 
 # Команды
 
