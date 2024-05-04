@@ -13,7 +13,10 @@
 `docker-compose down --remove-orphans` - уничтожить
 
 # Управление
-Kafka Admin Panel (kowl) - http://localhost:8087
+
+#### Kafka 
+
+Admin Panel (kowl) - http://localhost:8087
 
 #### Postgres
 
