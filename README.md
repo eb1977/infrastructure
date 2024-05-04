@@ -2,15 +2,27 @@
 
 #### Поднять только инфраструктуру
 
-`docker-compose up postgres kafka kowl` - создать
+Cоздать:
+```
+docker-compose up postgres kafka kowl
+```
 
-`docker-compose down --remove-orphans` - уничтожить
+Уничтожить:
+```
+docker-compose down --remove-orphans
+```
 
 #### Поднять инфраструктуру и все сервисы кроме Delivery
 
-`docker-compose up postgres kafka kowl geo discount notification basket backoffice` - создать
+Cоздать:
+```
+docker-compose up postgres kafka kowl geo discount notification basket backoffice
+```
 
-`docker-compose down --remove-orphans` - уничтожить
+Уничтожить:
+```
+docker-compose down --remove-orphans
+```
 
 # Управление
 
