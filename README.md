@@ -20,7 +20,7 @@
 
 Cоздать:
 ```
-docker-compose up postgres kafka kowl
+docker-compose up postgres kafka init-kafka kowl 
 ```
 
 Уничтожить:
