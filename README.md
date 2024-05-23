@@ -20,7 +20,7 @@
 
 Cоздать:
 ```
-docker-compose up postgres kafka init-kafka kowl 
+docker-compose up --force-recreate postgres kafka init-kafka kowl 
 ```
 
 Уничтожить:
@@ -32,7 +32,7 @@ docker-compose down --remove-orphans
 
 Cоздать:
 ```
-docker-compose up postgres kafka init-kafka kowl geo notification discount basket backoffice
+docker-compose up --force-recreate postgres kafka init-kafka kowl geo notification discount backoffice basket
 ```
 
 Уничтожить:
@@ -43,11 +43,20 @@ docker-compose down --remove-orphans
 #### Полная очистка всех Docker Container/Image/Volume
 
 Используется в крайнем случае, если Docker закешировал слои. Иногда так бывает, что был сделан фикс, вы запускаете проект, но ошибка не уходит. Возможно это связано с кешированием слоев, поэтому вам нужно сделать полную очистку.
+
+**Linux/Mac**
 ```
 docker rm -vf $(docker ps -aq)
 docker volume rm $(docker volume ls -q)
 docker rmi -f $(docker images -aq)
 ```
+
+**Windows**
+```
+FOR /f "tokens=*" %i IN ('docker ps -a -q') DO docker rm %i
+FOR /f "tokens=*" %i IN ('docker images -q -f "dangling=true"') DO docker rmi %i
+```
+
 
 # Управление
 
