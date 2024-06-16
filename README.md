@@ -16,23 +16,11 @@
 
 # Команды
 
-#### Поднять только инфраструктуру
-
-Cоздать:
-```
-docker-compose up --force-recreate postgres kafka init-kafka kowl 
-```
-
-Уничтожить:
-```
-docker-compose down --remove-orphans
-```
-
 #### Поднять инфраструктуру и все сервисы кроме Delivery
 
 Cоздать:
 ```
-docker-compose up --force-recreate postgres kafka init-kafka kowl geo notification discount backoffice basket
+docker-compose up
 ```
 
 Уничтожить:
