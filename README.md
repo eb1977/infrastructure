@@ -18,9 +18,14 @@
 
 #### Поднять инфраструктуру и все сервисы кроме Delivery
 
-Cоздать:
+Cоздать все:
 ```
 docker-compose up
+```
+
+Cоздать выборочно (удалите лишнее):
+```
+docker-compose up --force-recreate postgres kafka init-kafka kowl geo notification discount backoffice basket
 ```
 
 Уничтожить:
