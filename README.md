@@ -20,17 +20,17 @@
 
 Cоздать все:
 ```
-docker-compose up
+docker compose up
 ```
 
 Cоздать выборочно (удалите лишнее):
 ```
-docker-compose up postgres kafka init-kafka kowl geo notification discount backoffice basket
+docker compose up postgres kafka init-kafka kowl geo notification discount backoffice basket
 ```
 
 Уничтожить:
 ```
-docker-compose down --remove-orphans
+docker compose down --remove-orphans
 ```
 
 #### Полная очистка всех Docker Container/Image/Volume
