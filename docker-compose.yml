@@ -118,7 +118,7 @@ services:
     ports:
       - "8085:8085"
     depends_on:
-      - kafka
+      - init-kafka
 
   backoffice:
     image: registry.gitlab.com/microarch-ru/ddd-in-practice/front-end/backoffice:latest
