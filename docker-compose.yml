@@ -70,11 +70,19 @@ services:
   postgres:
     image: postgres:13.3
     environment:
-      POSTGRES_MULTIPLE_DATABASES: basket, delivery
       POSTGRES_USER: "username"
       POSTGRES_PASSWORD: "secret"
     ports:
       - "5432:5432"
+    command: [ "postgres", "-c", "log_statement=all" ]
+    entrypoint: >
+      sh -c "
+      docker-entrypoint.sh postgres &
+      sleep 5 &&
+      psql -U username -d postgres -c 'CREATE DATABASE basket;' &&
+      psql -U username -d postgres -c 'CREATE DATABASE delivery;' &&
+      wait
+      "
 
   basket:
     image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/net/basket:latest
@@ -118,6 +126,7 @@ services:
     ports:
       - "8085:8085"
     depends_on:
+      - kafka
       - init-kafka
 
   backoffice:

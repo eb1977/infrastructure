@@ -33,6 +33,12 @@ docker compose up postgres kafka init-kafka kowl geo notification discount backo
 docker compose down --remove-orphans
 ```
 
+Посмотреть логи сервиса:
+```
+docker compose logs имя_сервиса
+docker compose logs notification
+```
+
 #### Полная очистка всех Docker Container/Image/Volume
 
 Используется в крайнем случае, если Docker закешировал слои. Иногда так бывает, что был сделан фикс, вы запускаете проект, но ошибка не уходит. Возможно это связано с кешированием слоев, поэтому вам нужно сделать полную очистку.
