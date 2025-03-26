@@ -79,8 +79,6 @@ services:
       sh -c "
       docker-entrypoint.sh postgres &
       sleep 5 &&
-      psql -U username -d postgres -c 'CREATE DATABASE basket;' &&
-      psql -U username -d postgres -c 'CREATE DATABASE delivery;' &&
       wait
       "
 
