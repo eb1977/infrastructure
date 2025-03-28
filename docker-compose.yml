@@ -90,6 +90,8 @@ services:
       "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
       "MESSAGE_BROKER_HOST": "kafka:29092"
       "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
+      "STOCKS_CHANGED_TOPIC": "stocks.changed"
+      "BASKET_CONFIRMED_TOPIC": "basket.confirmed"
     ports:
       - "8081:8081"
     depends_on:
