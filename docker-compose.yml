@@ -48,6 +48,7 @@ services:
       kafka-topics --bootstrap-server kafka:29092 --list
 
       echo -e 'Creating kafka topics'
+      sleep 10 &&
       kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic stocks.changed --replication-factor 1 --partitions 1
       kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic basket.confirmed --replication-factor 1 --partitions 1
       kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic order.status.changed --replication-factor 1 --partitions 1
@@ -67,20 +68,18 @@ services:
     depends_on:
       - kafka    
   
+
   postgres:
     image: postgres:13.3
+    container_name: postgres
     environment:
       POSTGRES_USER: "username"
       POSTGRES_PASSWORD: "secret"
     ports:
       - "5432:5432"
-    command: [ "postgres", "-c", "log_statement=all" ]
-    entrypoint: >
-      sh -c "
-      docker-entrypoint.sh postgres &
-      sleep 5 &&
-      wait
-      "
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d
+    command: [ "postgres", "-c", "log_statement=mod" ]
 
   basket:
     image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/net/basket:latest
