@@ -10,7 +10,6 @@
 - [Basket](http://localhost:8081)
 - [Discount](http://localhost:8083)
 - [Geo](http://localhost:8084)
-- [Notification](http://localhost:8085)
 - [Backoffice](http://localhost:8086)
 - [Kowl](http://localhost:8087)
 
@@ -25,7 +24,7 @@ docker compose up
 
 Cоздать выборочно (удалите лишнее):
 ```
-docker compose up postgres kafka init-kafka kowl geo notification discount backoffice basket
+docker compose up postgres kafka init-kafka kowl geo discount backoffice basket
 ```
 
 Уничтожить:
