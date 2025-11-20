@@ -51,7 +51,7 @@ services:
       sleep 10 &&
       kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic stocks.events --replication-factor 1 --partitions 1
       kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic baskets.events --replication-factor 1 --partitions 1
-      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic orders.events--replication-factor 1 --partitions 1
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic orders.events --replication-factor 1 --partitions 1
 
       echo -e 'Successfully created the following topics:'
       kafka-topics --bootstrap-server kafka:29092 --list
@@ -81,22 +81,11 @@ services:
       - ./init-db:/docker-entrypoint-initdb.d
     command: [ "postgres", "-c", "log_statement=mod" ]
 
-  basket:
-    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/net/basket:latest
+  fake-basket:
+    image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/fake-basket:latest
     restart: on-failure
-    environment:
-      "ASPNETCORE_ENVIRONMENT": "Development"
-      "CONNECTION_STRING": "Server=postgres;Port=5432;User Id=username;Password=secret;Database=basket;"
-      "DISCOUNT_SERVICE_GRPC_HOST": "http://discount:5003"
-      "MESSAGE_BROKER_HOST": "kafka:29092"
-      "STOCKS_EVENTS_TOPIC": "stocks.events"
-      "BASKETS_EVENTS_TOPIC": "baskets.events"
     ports:
-      - "8081:8081"
-    depends_on:
-      - postgres
-      - init-kafka
-      - discount
+      - "8089:8089"
   
   discount:
     image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/discount:latest
