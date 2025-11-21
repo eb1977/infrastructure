@@ -84,6 +84,11 @@ services:
   fake-basket:
     image: registry.gitlab.com/microarch-ru/ddd-in-practice/microservices/generic/fake-basket:latest
     restart: on-failure
+    environment:
+      "ASPNETCORE_ENVIRONMENT": "Development"
+      "MESSAGE_BROKER_HOST": "kafka:29092"
+      "STOCKS_EVENTS_TOPIC": "stocks.events"
+      "BASKETS_EVENTS_TOPIC": "baskets.events"
     ports:
       - "8089:8089"
   

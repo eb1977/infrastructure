@@ -24,7 +24,7 @@ docker compose up
 
 Cоздать выборочно (удалите лишнее):
 ```
-docker compose up postgres kafka init-kafka kowl geo discount backoffice basket
+docker compose up postgres kafka init-kafka kowl geo discount backoffice fake-basket
 ```
 
 Уничтожить:
