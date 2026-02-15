@@ -49,9 +49,9 @@ services:
 
       echo -e 'Creating kafka topics'
       sleep 10 &&
-      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic stocks.events --replication-factor 1 --partitions 1
-      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic baskets.events --replication-factor 1 --partitions 1
-      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic orders.events --replication-factor 1 --partitions 1
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic stock.events --replication-factor 1 --partitions 1
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic basket.events --replication-factor 1 --partitions 1
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic order.events --replication-factor 1 --partitions 1
 
       echo -e 'Successfully created the following topics:'
       kafka-topics --bootstrap-server kafka:29092 --list
@@ -87,8 +87,8 @@ services:
     environment:
       "ASPNETCORE_ENVIRONMENT": "Development"
       "MESSAGE_BROKER_HOST": "kafka:29092"
-      "STOCKS_EVENTS_TOPIC": "stocks.events"
-      "BASKETS_EVENTS_TOPIC": "baskets.events"
+      "STOCK_EVENTS_TOPIC": "stock.events"
+      "BASKET_EVENTS_TOPIC": "basket.events"
     ports:
       - "8089:8089"
   
